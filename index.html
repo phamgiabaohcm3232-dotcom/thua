@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>VÔ HẠN VỖ TAY - BẢN GỐC</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="mainMenu">
+  <h1>VÔ HẠN VỖ TAY</h1>
+  <p class="subtitle">Đêm kinh hoàng tại Trường THPT</p>
+  <button class="main-btn" onclick="startGame(false)">▶ BẮT ĐẦU</button>
+  <button class="main-btn secondary" onclick="startDirectlyAtScene5()">⚡ BỎ QUA CỐT TRUYỆN</button>
+</div>
+
+<div id="hud" class="hidden">
+  <div class="bar-wrap left-top">
+    <div class="bar-label">THỂ LỰC</div>
+    <div class="bar-outer"><div id="staminaBar" class="bar-fill green"></div></div>
+  </div>
+  <div id="objective-box">
+    <div class="obj-title">📌 NHIỆM VỤ</div>
+    <div id="objective">Đang tải...</div>
+  </div>
+  <div id="notebook">
+    <h3>📒 SỔ TAY MANH MỐI</h3>
+    <div id="notesList"><div style="color:#64748b;">Chưa có ghi chép...</div></div>
+  </div>
+  <div id="status">
+    <span id="stCrouch" class="badge off">🤏 CÚI (C)</span>
+  </div>
+  <div id="batonWrap">
+    <div id="batonText">⚡ DÙI CUI: SẴN SÀNG [Chuột Phải]</div>
+    <div class="bar-outer small"><div id="batonBar" class="bar-fill cyan"></div></div>
+  </div>
+  <div id="inv">
+    <div id="slot0" class="slot"></div>
+    <div id="slot1" class="slot"></div>
+    <div id="slot2" class="slot"></div>
+    <div id="slot3" class="slot"></div>
+  </div>
+  <div id="prompt"></div>
+  <div id="message"></div>
+  <div id="vignette"></div>
+</div>
+
+<div id="cutscene" class="hidden">
+  <div class="dialog-box">
+    <div id="dialogName"></div>
+    <div id="dialogText"></div>
+    <div class="dialog-hint">[Space] hoặc [Click] để tiếp tục</div>
+  </div>
+</div>
+
+<div id="computerModal" class="hidden">
+  <div class="modal-content">
+    <h2>💻 MÁY TÍNH</h2>
+    <p id="computerHint">Nhập mật mã 4 số:</p>
+    <input id="computerInput" type="text" maxlength="4" autocomplete="off" placeholder="____">
+    <div id="computerError"></div>
+    <div class="modal-btns">
+      <button onclick="submitComputerPassword()">GỬI</button>
+      <button class="secondary" onclick="closeComputerModal()">ĐÓNG</button>
+    </div>
+  </div>
+</div>
+
+<div id="endScreen" class="hidden">
+  <h1 id="endTitle"></h1>
+  <p id="endText"></p>
+  <button onclick="retryGame()">↻ CHƠI LẠI</button>
+</div>
+<div id="flashOverlay"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="audio.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
